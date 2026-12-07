@@ -61,7 +61,7 @@
 &kp Q       &kp W           &kp E                &kp R                 &kp T        &kp Y          &kp U                 &kp I               &kp O           &kp P
 &kp A       &mt LEFT_ALT S  &mt LEFT_CONTROL  D  &mt LEFT_SHIFT F      &kp G        &kp H          &mt LEFT_SHIFT J      &mt LEFT_CONTROL K  &mt LEFT_ALT L  &kp MINUS
 &kp Z       &kp X           &kp C                &kp V                 &kp B        &kp N          &kp M                 &kp COMMA           &kp PERIOD      &kp SLASH
-&kp DELETE  &trans          &mo 5                &lt 1 TAB             &lt 3 SPACE  &kp BACKSPACE  &lt 2 ENTER           &trans              &kp LEFT_GUI    &kp ESCAPE
+&kp DELETE  &trans          &mo 5                &lt 1 TAB             &lt 3 SPACE  &kp BACKSPACE  &lt 2 ENTER           &mo 5               &kp LEFT_GUI    &kp ESCAPE
                                                                                     &mkp MB1       &mkp MB2
             >;
 

@@ -12,71 +12,20 @@
 &mt {
     flavor = "balanced";
     quick-tap-ms = <150>;
-    require-prior-idle-ms = <150>;
-    hold-trigger-on-release;
+    require-prior-idle-ms = <100>;
     tapping-term-ms = <250>;
+    hold-trigger-on-release;
 };
 
 &lt {
     flavor = "balanced";
     quick-tap-ms = <150>;
     tapping-term-ms = <250>;
-    require-prior-idle-ms = <150>;
+    require-prior-idle-ms = <100>;
     hold-trigger-on-release;
 };
 
 / {
-    runtime_combo_defaults {
-        compatible = "cormoran,runtime-combo-defaults";
-
-        middle-click {
-            slot = <0>;
-            bindings = <&mkp MB3>;
-            key-positions = <40 41>;
-            display-name = "Middle Click";
-        };
-
-        tab {
-            slot = <1>;
-            bindings = <&kp TAB>;
-            key-positions = <10 11>;
-            layers = <0>;
-            display-name = "Tab";
-        };
-
-        backspace {
-            slot = <2>;
-            bindings = <&kp BACKSPACE>;
-            key-positions = <8 9>;
-            layers = <0>;
-            display-name = "Backspace";
-        };
-
-        input_eisu {
-            slot = <3>;
-            bindings = <&kp LANG2>;
-            key-positions = <34 24>;
-            layers = <0>;
-            display-name = "Eisu";
-        };
-
-        input_kana {
-            slot = <4>;
-            bindings = <&kp LANG1>;
-            key-positions = <35 25>;
-            layers = <0>;
-            display-name = "Kana";
-        };
-
-        escape {
-            slot = <5>;
-            bindings = <&kp ESC>;
-            key-positions = <1 0>;
-            layers = <0>;
-            display-name = "Escape";
-        };
-    };
-
     behaviors {
         rsr_scroll_ud: rsr_scroll_ud {
             compatible = "zmk,behavior-runtime-sensor-rotate";
@@ -90,23 +39,17 @@
             compatible = "zmk,behavior-runtime-sensor-rotate";
             #sensor-binding-cells = <0>;
             tap-ms = <20>;
-            cw-binding = <&msc SCRL_RIGHT>;
-            ccw-binding = <&msc SCRL_LEFT>;
+            cw-binding = <&msc SCRL_LEFT>;
+            ccw-binding = <&msc SCRL_RIGHT>;
         };
     };
 
     combos {
         compatible = "zmk,combos";
 
-        Move_Arrow {
-            bindings = <&to 3>;
-            key-positions = <34 4>;
-            layers = <0>;
-        };
-
-        Move_Default {
-            bindings = <&to 0>;
-            key-positions = <5 35>;
+        Middle_Click {
+            bindings = <&mkp MB3>;
+            key-positions = <40 41>;
         };
     };
 
@@ -115,11 +58,11 @@
 
         Default {
             bindings = <
-&kp Q    &kp W           &kp E        &kp R             &kp T        &kp Y          &kp U             &kp I        &kp O           &kp P
-&kp A    &mt LEFT_ALT S  &mt LCTRL D  &mt LEFT_SHIFT F  &kp G        &kp H          &mt LEFT_SHIFT J  &mt LCTRL K  &mt LEFT_ALT L  &kp MINUS
-&kp Z    &kp X           &kp C        &kp V             &kp B        &kp N          &kp M             &kp COMMA    &kp PERIOD      &kp SLASH
-&kp DEL  &trans          &mo 5        &lt 1 TAB         &lt 3 SPACE  &kp BACKSPACE  &lt 2 ENTER       &trans       &kp LEFT_WIN    &kp ESCAPE
-                                                                     &mkp MB1       &mkp MB2
+&kp Q       &kp W           &kp E                &kp R                 &kp T        &kp Y          &kp U                 &kp I               &kp O           &kp P
+&kp A       &mt LEFT_ALT S  &mt LEFT_CONTROL  D  &mt LEFT_SHIFT F      &kp G        &kp H          &mt LEFT_SHIFT J      &mt LEFT_CONTROL K  &mt LEFT_ALT L  &kp MINUS
+&kp Z       &kp X           &kp C                &kp V                 &kp B        &kp N          &kp M                 &kp COMMA           &kp PERIOD      &kp SLASH
+&kp DELETE  &trans          &mo 5                &lt 1 TAB             &lt 3 SPACE  &kp BACKSPACE  &lt 2 ENTER           &trans              &kp LEFT_GUI    &kp ESCAPE
+                                                                                    &mkp MB1       &mkp MB2
             >;
 
             sensor-bindings = <&rsr_scroll_ud &rsr_scroll_lr>;
@@ -127,31 +70,31 @@
 
         Number {
             bindings = <
-&trans      &kp KP_N7  &kp KP_N8  &kp KP_N9  &trans     &trans    &kp PAGE_UP     &kp UP_ARROW    &kp PAGE_DOWN    &trans
-&kp KP_N0   &kp KP_N4  &kp KP_N5  &kp KP_N6  &kp F4     &trans    &kp LEFT_ARROW  &kp DOWN_ARROW  &kp RIGHT_ARROW  &trans
-&kp KP_DOT  &kp KP_N1  &kp KP_N2  &kp KP_N3  &kp COLON  &kp PLUS  &kp MINUS       &kp ASTERISK    &kp SLASH        &kp EQUAL
-&trans      &trans     &trans     &kp TAB    &kp SPACE  &kp DEL   &lt 4 ENTER     &trans          &trans           &trans
-                                                        &mkp MB1  &mkp MB2
+&trans      &kp KP_N7  &kp KP_N8  &kp KP_N9  &trans     &trans      &kp PAGE_UP     &kp UP_ARROW    &kp PAGE_DOWN    &trans
+&kp KP_N0   &kp KP_N4  &kp KP_N5  &kp KP_N6  &kp F4     &trans      &kp LEFT_ARROW  &kp DOWN_ARROW  &kp RIGHT_ARROW  &trans
+&kp KP_DOT  &kp KP_N1  &kp KP_N2  &kp KP_N3  &kp COLON  &kp PLUS    &kp MINUS       &kp ASTERISK    &kp SLASH        &kp EQUAL
+&trans      &trans     &trans     &kp TAB    &kp SPACE  &kp DELETE  &lt 4 ENTER     &trans          &trans           &trans
+                                                        &trans      &trans
             >;
         };
 
         Symbol {
             bindings = <
-&trans   &kp AMPERSAND    &kp ASTERISK  &trans     &trans     &kp PIPE       &kp LEFT_BRACE        &kp RIGHT_BRACE        &kp LESS_THAN  &kp GREATER_THAN
-&trans   &kp DOLLAR       &kp PERCENT   &kp CARET  &trans     &trans         &kp LEFT_PARENTHESIS  &kp RIGHT_PARENTHESIS  &kp SEMI       &kp COLON
-&kp DOT  &kp EXCLAMATION  &kp AT_SIGN   &kp POUND  &kp TILDE  &kp BACKSLASH  &kp LBKT              &kp RBKT               &kp SQT        &kp DOUBLE_QUOTES
-&trans   &trans           &trans        &lt 4 TAB  &kp SPACE  &kp DELETE     &kp ENTER             &trans                 &trans         &trans
-                                                              &mkp MB1       &mkp MB2
+&trans   &kp AMPERSAND    &kp ASTERISK  &trans     &trans     &kp PIPE       &kp LEFT_BRACE        &kp RIGHT_BRACE        &kp LESS_THAN     &kp GREATER_THAN
+&trans   &kp DOLLAR       &kp PERCENT   &kp CARET  &trans     &trans         &kp LEFT_PARENTHESIS  &kp RIGHT_PARENTHESIS  &kp SEMI          &kp COLON
+&kp DOT  &kp EXCLAMATION  &kp AT_SIGN   &kp POUND  &kp TILDE  &kp BACKSLASH  &kp LEFT_BRACKET      &kp RIGHT_BRACKET      &kp SINGLE_QUOTE  &kp DOUBLE_QUOTES
+&trans   &trans           &trans        &lt 4 TAB  &kp SPACE  &kp DELETE     &kp ENTER             &trans                 &trans            &trans
+                                                              &trans         &trans
             >;
         };
 
         Arrow {
             bindings = <
-&trans           &kp LA(LEFT_ARROW)  &kp UP_ARROW    &kp LA(RIGHT_ARROW)  &trans             &trans    &kp F2          &kp F3     &kp F7        &trans
-&kp HOME         &kp LEFT_ARROW      &kp DOWN_ARROW  &kp RIGHT_ARROW      &kp END            &trans    &kp LEFT_SHIFT  &kp LCTRL  &kp LEFT_ALT  &kp LEFT_GUI
-&kp LC(PAGE_UP)  &kp PAGE_UP         &trans          &kp PAGE_DOWN        &kp LC(PAGE_DOWN)  &trans    &kp CAPS        &trans     &trans        &trans
-&kp ESCAPE       &trans              &trans          &kp DELETE           &kp ENTER          &kp DEL   &kp ENTER       &trans     &trans        &trans
-                                                                                             &mkp MB1  &mkp MB2
+&trans           &kp LA(LEFT_ARROW)  &kp UP_ARROW    &kp LA(RIGHT_ARROW)  &trans             &trans      &kp F2          &kp F3            &kp F7        &trans
+&kp HOME         &kp LEFT_ARROW      &kp DOWN_ARROW  &kp RIGHT_ARROW      &kp END            &trans      &kp LEFT_SHIFT  &kp LEFT_CONTROL  &kp LEFT_ALT  &kp LEFT_GUI
+&kp LC(PAGE_UP)  &kp PAGE_UP         &trans          &kp PAGE_DOWN        &kp LC(PAGE_DOWN)  &trans      &kp CAPS        &trans            &trans        &trans
+&kp ESCAPE       &trans              &trans          &kp DELETE           &kp ENTER          &kp DELETE  &kp ENTER       &trans            &trans        &to 0
+                                                                                             &trans      &trans
             >;
         };
 
@@ -161,7 +104,7 @@
 &kp F10  &kp F4  &kp F5  &kp F6  &trans  &bt BT_SEL 0    &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4
 &trans   &kp F1  &kp F2  &kp F3  &trans  &studio_unlock  &trans        &trans        &trans        &bt BT_CLR
 &trans   &trans  &trans  &trans  &trans  &trans          &trans        &trans        &trans        &trans
-                                         &mkp MB1        &mkp MB2
+                                         &trans          &trans
             >;
         };
 
@@ -169,7 +112,7 @@
             bindings = <
 &kp LC(PLUS)  &kp LC(UNDER)  &kp LA(EQUAL)  &trans  &trans  &trans  &trans  &trans  &trans  &trans
 &kp LC(PLUS)  &kp LC(EQUAL)  &kp LA(EQUAL)  &trans  &trans  &trans  &trans  &trans  &trans  &trans
-&trans        &trans         &trans         &trans  &trans  &trans  &trans  &trans  &trans  &trans
+&trans        &trans         &to 3          &trans  &trans  &trans  &trans  &trans  &trans  &trans
 &trans        &trans         &trans         &trans  &trans  &trans  &trans  &trans  &trans  &trans
                                                             &trans  &trans
             >;

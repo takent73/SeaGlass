@@ -15,7 +15,9 @@
     status = "okay";
 };
 
-
 &right_encoder {
     status = "okay";
+
+/* シリアルを無効化 */
+&xiao_serial { status = "disabled"; };
 };

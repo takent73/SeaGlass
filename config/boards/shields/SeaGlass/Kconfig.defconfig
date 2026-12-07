@@ -8,7 +8,6 @@ config ZMK_SPLIT
 
 config ZMK_SPLIT_ROLE_CENTRAL
     default y
-
 endif
 
 if SHIELD_SeaGlass_L
@@ -18,5 +17,4 @@ config ZMK_KEYBOARD_NAME
 
 config ZMK_SPLIT
     default y
-
 endif
